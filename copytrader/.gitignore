@@ -1,0 +1,9 @@
+# Zugangsdaten und Laufzeitdaten: niemals ins (oeffentliche) Repo
+config.json
+state.json
+*.session
+*.session-journal
+*.log
+.venv/
+__pycache__/
+.pytest_cache/
