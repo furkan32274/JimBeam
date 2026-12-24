@@ -136,3 +136,14 @@ def test_edits(w):
 def test_old_messages(w):
     assert w.msg(GOLD, age=90) == [] and "schon 90 s alt" in w.note
     assert w.msg(GOLD, age=90000, edited=True) == [] and w.note is None
+
+@pytest.mark.parametrize("balance,golden,quant", [(4999.99, 2, 0), (5000, 0, 2), (10000, 0, 2)])
+def test_balance_routing(w, balance, golden, quant):
+    from copytrader import ROUTES
+    w.cmd(f"balance {balance}")
+    n = 0
+    for route, want in zip(ROUTES, (golden, quant)):
+        rows = w.msg(GOLD, source=route)
+        assert len(rows) - n == want, w.out
+        assert want or f"{route['name']} gilt nicht" in w.out[0]
+        n = len(rows)

@@ -113,8 +113,8 @@ void Report(string text)
 
 void Execute(string path)
   {
-   string action = "", side = "", symbols = "", kind = "", tps = "";
-   double lo = 0, hi = 0, sl = 0;
+   string action = "", side = "", symbols = "", kind = "", tps = "", source = "";
+   double lo = 0, hi = 0, sl = 0, minBalance = 0, maxBalance = 0;
    long magic = 0, expires = 0;
    int h = FileOpen(path, FILE_READ | FILE_TXT | FILE_ANSI | FILE_COMMON);
    if(h == INVALID_HANDLE)
@@ -138,6 +138,9 @@ void Execute(string path)
       if(k == "entry_lo") lo = StringToDouble(v);
       if(k == "entry_hi") hi = StringToDouble(v);
       if(k == "sl")       sl = StringToDouble(v);
+      if(k == "source")   source = v;
+      if(k == "min_balance") minBalance = StringToDouble(v);
+      if(k == "max_balance") maxBalance = StringToDouble(v);
       if(k == "magic")    magic = StringToInteger(v) * 10;
       if(k == "expires")  expires = StringToInteger(v);
      }
@@ -149,8 +152,12 @@ void Execute(string path)
      }
    if(action == "open")
      {
+      double balance = AccountInfoDouble(ACCOUNT_BALANCE);
       if((long)TimeGMT() > expires)
          Report("NICHT gehandelt: Signal zu alt, als MT5 es abgeholt hat.");
+      else
+      if(balance < minBalance || (maxBalance > 0 && balance >= maxBalance))
+         Report("Uebersprungen: " + source + " gilt nicht bei Kontostand " + DoubleToString(balance, 2) + ".");
       else
          OpenSignal(magic, side == "buy" ? 1 : -1, symbols, kind, lo, hi, sl, tps);
       return;

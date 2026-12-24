@@ -11,11 +11,12 @@ if not exist ".venv\Scripts\python.exe" py -3 -m venv .venv
 if errorlevel 1 goto fehler
 ".venv\Scripts\python.exe" -m pip install -q --disable-pip-version-check -r requirements.txt
 if errorlevel 1 goto fehler
-if exist config.json goto start
+".venv\Scripts\python.exe" copytrader.py ready
+if not errorlevel 1 goto start
 ".venv\Scripts\python.exe" copytrader.py setup
 if errorlevel 1 goto fehler
 echo.
-echo Jetzt den EA in MT5 einrichten (siehe README.md), dann weiter.
+echo In MT5 den EA JimBeamCopier auf einen Chart ziehen und Algo-Trading einschalten, dann weiter.
 pause
 :start
 ".venv\Scripts\python.exe" copytrader.py start

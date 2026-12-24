@@ -1,6 +1,11 @@
 # Telegram-Copytrader für MetaTrader 5
 
-Liest Signale aus deinen Telegram-Chats und führt sie in MT5 aus.
+Liest die Signale der Telegram-Gruppe **Beyond Signals** und führt sie in MT5 aus:
+
+- Kontostand **unter 5.000**: nur **Golden Zone**
+- Kontostand **ab 5.000**: nur **QuantX**
+
+Zählt der Kontostand beim Eintreffen des Signals. Ändern: `ROUTES` in `copytrader.py`, danach `setup`.
 
 ```
 Telegram  ->  copytrader.py  ->  Datei-Ordner  ->  JimBeamCopier (EA in MT5)  ->  Broker
@@ -23,13 +28,14 @@ Microsoft Store), dann `start_windows.bat` doppelklicken. Das ersetzt die Schrit
    ```
 2. **Telegram-Zugang holen:** Auf <https://my.telegram.org> einloggen, "API development tools",
    App anlegen. Du bekommst `api_id` und `api_hash`.
-3. **Einrichten:** Login, Signal-Chats auswählen, MT5-Ordner finden.
+3. **Einrichten:** Login, dann sucht das Programm Golden Zone und QuantX, zeigt die
+   letzten Signale zur Kontrolle und installiert unter Windows den EA.
    ```bash
    python3 copytrader.py setup
    ```
-4. **EA installieren:** In MT5 *Datei > Datenordner öffnen*, `JimBeamCopier.mq5` nach
+4. **EA installieren** (nur falls Schritt 3 es nicht konnte): In MT5 *Datei > Datenordner öffnen*, `JimBeamCopier.mq5` nach
    `MQL5/Experts` kopieren, im MetaEditor öffnen und mit F7 kompilieren (0 Fehler).
-   Dann auf **einen** beliebigen Chart ziehen und *Algo-Trading* einschalten.
+   In jedem Fall: EA auf **einen** beliebigen Chart ziehen, *Algo-Trading* einschalten.
 5. **Starten:**
    ```bash
    python3 copytrader.py start
@@ -41,7 +47,6 @@ Niemals weitergeben oder hochladen (sie stehen in `.gitignore`).
 ## Vom Test zum Echtgeld
 
 1. Der EA startet im Modus **TEST**: Er meldet, was er handeln würde, sendet aber nichts.
-   Zum Ausprobieren in `setup` auch "Gespeicherte Nachrichten" wählen und dir selbst ein Signal schicken.
 2. Demokonto, Modus **HANDELN**: ein paar Tage mit den echten Signalen vergleichen.
 3. Echtgeldkonto, Modus **HANDELN**.
 
