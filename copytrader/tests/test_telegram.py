@@ -33,5 +33,5 @@ def test_start(tmp_path, monkeypatch):
     asyncio.run(copytrader.start())
     files = [f.read_text() for f in sorted((tmp_path / "b").glob("in_*"))]
     assert [f.split("\n")[0] for f in files] == ["action=open", "action=open", "action=modify"]
-    assert "magic=7700000100" in files[0]
+    assert "magic=7700010000000001\n" in files[0]
     assert all(to == "me" and t.startswith("[Copytrader]") for to, t in sent) and len(sent) == 4
