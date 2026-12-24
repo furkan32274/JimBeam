@@ -35,3 +35,8 @@ def test_start(tmp_path, monkeypatch):
     assert [f.split("\n")[0] for f in files] == ["action=open", "action=open", "action=modify"]
     assert "magic=7700010000000001\n" in files[0]
     assert all(to == "me" and t.startswith("[Copytrader]") for to, t in sent) and len(sent) == 4
+
+
+def test_store_python():
+    assert copytrader.is_store_python(r"C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_x64")
+    assert not copytrader.is_store_python(r"C:\Users\me\AppData\Local\Programs\Python\Python313")

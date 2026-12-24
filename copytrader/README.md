@@ -14,6 +14,9 @@ macht ein schlechtes Signal nicht besser. Keine Anlageberatung, keine Gewinngara
 Python 3.9+ und MT5 müssen auf demselben Rechner laufen (Windows, Mac oder Windows-VPS).
 Das Konto muss ein Hedging-Konto sein. Unter Windows heißt der Befehl `python` statt `python3`.
 
+**Windows-Kurzweg:** Python von python.org installieren ("Windows installer (64-bit)", nicht aus dem
+Microsoft Store), dann `start_windows.bat` doppelklicken. Das ersetzt die Schritte 1, 3 und 5.
+
 1. **Pakete installieren** (im Ordner `copytrader`):
    ```bash
    python3 -m pip install -r requirements.txt

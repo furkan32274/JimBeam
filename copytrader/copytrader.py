@@ -161,6 +161,10 @@ def find_common_folders():
     return [p for p in found if p.is_dir()]
 
 
+def is_store_python(prefix):
+    return "windowsapps" in prefix.lower()
+
+
 def make_client(cfg):
     from telethon import TelegramClient
     return TelegramClient(str(HERE / "telegram"), cfg["api_id"], cfg["api_hash"])
@@ -300,6 +304,9 @@ def main():
         except ParseError as e:
             print("Wuerde NICHT gehandelt:", e)
     elif cmd in ("setup", "start"):
+        if is_store_python(sys.base_prefix):
+            sys.exit("Python aus dem Microsoft Store geht hier nicht: Windows leitet dessen Dateien um, MT5 sieht sie nicht.\n"
+                     "Bitte deinstallieren und den 'Windows installer (64-bit)' von python.org nehmen.")
         try:
             asyncio.run(setup() if cmd == "setup" else start())
         except KeyboardInterrupt:
