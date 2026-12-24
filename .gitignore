@@ -1,6 +1,0 @@
-__pycache__/
-*.pyc
-
-# Persoenliche Trading-Daten nicht hochladen, nur die Regeln
-trader/*
-!trader/config.json
